@@ -15,6 +15,10 @@ class Settings(BaseSettings):
 
     FRONTEND_URL: str
 
+    # Extra browser origins the API accepts, comma-separated, e.g. the
+    # public hostname the other sites use. FRONTEND_URL is always allowed.
+    CORS_ORIGINS: str = ""
+
     SMTP_HOST: str
     SMTP_PORT: int
     SMTP_FROM_EMAIL: str
@@ -36,6 +40,12 @@ class Settings(BaseSettings):
         env_file=".env",
         env_file_encoding="utf-8",
     )
+
+    @property
+    def cors_origins(self) -> list[str]:
+        extra = [o.strip().rstrip("/") for o in self.CORS_ORIGINS.split(",")]
+        origins = [self.FRONTEND_URL.rstrip("/"), *extra]
+        return list(dict.fromkeys(o for o in origins if o))
 
 
 settings = Settings()

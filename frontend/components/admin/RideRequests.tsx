@@ -6,11 +6,14 @@ import { Grid2X2, List } from "lucide-react";
 
 import RideRequestCard from "./RideRequestCard";
 import AdminRideBookingForm from "./AdminRideBookingForm";
+import Pagination from "@/components/shared/Pagination";
 import { capitalizeFirst, titleCase } from "@/lib/text";
 import {
   getErrorMessage,
   pickErrorMessage,
 } from "@/lib/api";
+
+const ITEMS_PER_PAGE = 10;
 
 interface RideReservationResponse {
   ride_reservation_id: number;
@@ -116,6 +119,8 @@ export default function RideRequests({
   const [error, setError] = useState<string | null>(null);
 
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+
+  const [requestedPage, setRequestedPage] = useState(1);
 
   // The approved booking currently being edited, if any.
   const [editingBooking, setEditingBooking] =
@@ -346,6 +351,25 @@ export default function RideRequests({
           .includes(normalizedSearch)
       );
     }
+  );
+
+  // ==========================================================
+  // PAGINATION
+  // ==========================================================
+
+  const totalPages = Math.ceil(
+    filteredBookings.length / ITEMS_PER_PAGE
+  );
+
+  // Clamped so a narrowing filter can't strand us past the last page
+  const currentPage = Math.min(
+    requestedPage,
+    Math.max(totalPages, 1)
+  );
+
+  const paginatedBookings = filteredBookings.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
   );
 
   // ==========================================================
@@ -587,7 +611,7 @@ const cancelRideReservation = async (
             : "flex flex-col gap-3"
         }
       >
-        {filteredBookings.map((booking) => (
+        {paginatedBookings.map((booking) => (
 <RideRequestCard
   key={booking.id}
   booking={booking}
@@ -605,6 +629,19 @@ const cancelRideReservation = async (
 />
         ))}
       </div>
+
+      {/* ==================================================
+          PAGINATION
+      ================================================== */}
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        totalItems={filteredBookings.length}
+        itemsPerPage={ITEMS_PER_PAGE}
+        itemLabel="ride requests"
+        onPageChange={setRequestedPage}
+      />
 
       {/* EDIT APPROVED BOOKING */}
       {editingBooking && (

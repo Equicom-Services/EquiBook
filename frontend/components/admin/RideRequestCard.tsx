@@ -268,12 +268,12 @@ return (
     {/* HEADER */}
     <div className="flex items-start justify-between border-b border-slate-100 pb-2.5">
       {/* Left: Icon + Request Info */}
-      <div className="flex items-start gap-2.5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-slate-100 text-slate-700">
+      <div className="flex min-w-0 flex-1 items-start gap-2.5">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-700">
           <Car className="h-4 w-4" />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <p className="text-[10px] font-medium uppercase tracking-wide text-slate-400">
             Ride Request
           </p>
@@ -292,7 +292,7 @@ return (
       </div>
 
       {/* Right: Status + More Menu */}
-      <div className="flex items-start gap-2">
+      <div className="ml-2 flex shrink-0 items-start gap-2">
         {/* Expand / Collapse */}
         {collapsible && (
           <button

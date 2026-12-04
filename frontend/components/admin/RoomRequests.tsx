@@ -33,6 +33,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import AdminRoomBookingForm from "@/components/admin/AdminRoomBookingForm";
+import Pagination from "@/components/shared/Pagination";
 type ReservationStatus =
   | "all"
   | "pending"
@@ -1412,102 +1413,14 @@ return (
         PAGINATION
     ================================================== */}
 
-    {totalPages > 1 && (
-      <div className="mt-6 flex flex-col gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-
-        {/* RESULTS */}
-        <p className="text-sm text-slate-500">
-
-          Showing{" "}
-
-          <span className="font-medium text-slate-700">
-            {(currentPage - 1) * ITEMS_PER_PAGE + 1}
-          </span>
-
-          {" - "}
-
-          <span className="font-medium text-slate-700">
-            {Math.min(
-              currentPage * ITEMS_PER_PAGE,
-              filteredRequests.length
-            )}
-          </span>
-
-          {" of "}
-
-          <span className="font-medium text-slate-700">
-            {filteredRequests.length}
-          </span>
-
-          {" requests"}
-
-        </p>
-
-
-        {/* CONTROLS */}
-        <div className="flex items-center gap-1">
-
-          {/* PREVIOUS */}
-          <button
-            type="button"
-            onClick={() =>
-              setRequestedPage(
-                Math.max(currentPage - 1, 1)
-              )
-            }
-            disabled={currentPage === 1}
-            className="rounded-md border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Previous
-          </button>
-
-
-          {/* PAGE NUMBERS */}
-          <div className="flex items-center gap-1">
-
-            {Array.from(
-              { length: totalPages },
-              (_, index) => index + 1
-            ).map((page) => (
-              <button
-                key={page}
-                type="button"
-                onClick={() =>
-                  setRequestedPage(page)
-                }
-                className={`min-w-[34px] rounded-md px-2.5 py-1.5 text-sm font-medium transition ${
-                  currentPage === page
-                    ? "bg-[#03045e] text-white"
-                    : "border border-slate-200 text-slate-600 hover:bg-slate-50"
-                }`}
-              >
-                {page}
-              </button>
-            ))}
-
-          </div>
-
-
-          {/* NEXT */}
-          <button
-            type="button"
-            onClick={() =>
-              setRequestedPage(
-                Math.min(currentPage + 1, totalPages)
-              )
-            }
-            disabled={
-              currentPage === totalPages
-            }
-            className="rounded-md border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Next
-          </button>
-
-        </div>
-
-      </div>
-    )}
+    <Pagination
+      currentPage={currentPage}
+      totalPages={totalPages}
+      totalItems={filteredRequests.length}
+      itemsPerPage={ITEMS_PER_PAGE}
+      itemLabel="requests"
+      onPageChange={setRequestedPage}
+    />
 
     {/* ==================================================
         EDIT BOOKING

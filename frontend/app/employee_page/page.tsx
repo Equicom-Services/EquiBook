@@ -19,7 +19,7 @@ export default function EmployeePage() {
   return (
     <main className="flex h-screen flex-col overflow-hidden bg-slate-50">
       {/* Booking Type Toggle */}
-      <div className="flex shrink-0 justify-center px-6 pt-6">
+      <div className="  flex shrink-0 justify-center px-6 pt-6">
         <div className="flex rounded-full border border-slate-200/50 bg-gray-100 p-1">
           <button
             type="button"
